@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Methods in Python Classes — OOPS in Python</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../index.html" class="logo">OOPS Python | XYZ ACADEMY</a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="../index.html" class="btn">Home</a>
+          <a href="../enroll.html" class="btn enroll">Enroll</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="detail-page">
+      <div class="detail-hero">
+        <a href="../index.html" class="detail-back">← Back to Syllabus</a>
+        <h1>Methods in Python Classes</h1>
+        <p>Instance, class and static methods — when and why to use each.</p>
+      </div>
+
+      <section class="detail-section">
+        <h3>Syntax & Examples</h3>
+        <pre><code>class Counter:
+    count = 0
+
+    def __init__(self):
+        Counter.count += 1
+
+    def instance_method(self):
+        return 'instance'
+
+    @classmethod
+    def class_method(cls):
+        return cls.count
+
+    @staticmethod
+    def static_method():
+        return 'helper'
+</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Instance methods</h3>
+        <p>
+          Instance methods operate on a specific object and have access to
+          instance state through <code>self</code>. They are the most common
+          method type used for object behavior.
+        </p>
+        <pre><code>class Item:
+    def __init__(self, price):
+        self.price = price
+    def discounted(self, pct):
+        return self.price * (1 - pct)
+
+it = Item(100)
+print(it.discounted(0.2))  # 80.0</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Class methods (<code>@classmethod</code>)</h3>
+        <p>
+          Class methods receive the class itself (<code>cls</code>) as the first
+          parameter. They are useful for factory methods or when behavior
+          affects the class as a whole.
+        </p>
+        <pre><code>class Person:
+    population = 0
+    def __init__(self, name):
+        self.name = name
+        Person.population += 1
+
+    @classmethod
+    def from_full_name(cls, full_name):
+        first = full_name.split()[0]
+        return cls(first)
+
+p = Person.from_full_name('Ana Smith')
+print(p.name, Person.population)</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Static methods (<code>@staticmethod</code>)</h3>
+        <p>
+          Static methods do not receive <code>self</code> or <code>cls</code>.
+          They are plain functions placed in the class namespace for
+          organizational convenience (e.g., validation helpers).
+        </p>
+        <pre><code>class Math:
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+print(Math.add(2, 3))  # 5</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Difference between instance, class, and static methods</h3>
+        <table style="width: 100%; border-collapse: collapse">
+          <tr>
+            <th style="text-align: left; border-bottom: 1px solid #ddd">
+              Type
+            </th>
+            <th style="text-align: left; border-bottom: 1px solid #ddd">
+              Receives
+            </th>
+            <th style="text-align: left; border-bottom: 1px solid #ddd">
+              Typical use
+            </th>
+          </tr>
+          <tr>
+            <td style="vertical-align: top; padding: 6px">Instance method</td>
+            <td style="vertical-align: top; padding: 6px">
+              <code>self</code> (instance)
+            </td>
+            <td style="vertical-align: top; padding: 6px">
+              Operate on instance state
+            </td>
+          </tr>
+          <tr>
+            <td style="vertical-align: top; padding: 6px">Class method</td>
+            <td style="vertical-align: top; padding: 6px">
+              <code>cls</code> (class)
+            </td>
+            <td style="vertical-align: top; padding: 6px">
+              Factory methods, modify/access class state
+            </td>
+          </tr>
+          <tr>
+            <td style="vertical-align: top; padding: 6px">Static method</td>
+            <td style="vertical-align: top; padding: 6px">None</td>
+            <td style="vertical-align: top; padding: 6px">
+              Utility functions, validation helpers
+            </td>
+          </tr>
+        </table>
+      </section>
+
+      <section class="detail-section">
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>
+            Explain the difference between instance, class, and static methods.
+          </li>
+          <li>
+            Use <code>@classmethod</code> and
+            <code>@staticmethod</code> correctly.
+          </li>
+          <li>Implement instance methods that operate on object state.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>Exercises</h3>
+        <ol>
+          <li>
+            Add a <code>from_string</code> classmethod to a class that
+            constructs an instance from a CSV string.
+          </li>
+          <li>
+            Add a <code>@staticmethod</code> validator to a class that checks
+            whether a provided email address is valid.
+          </li>
+          <li>
+            Implement an instance method that updates and returns an object's
+            internal state (e.g., increase balance or score).
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+       <p>&copy;2026 xyzacademy All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

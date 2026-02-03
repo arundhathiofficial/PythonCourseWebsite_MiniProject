@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Magic Methods — OOPS in Python</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../index.html" class="logo">OOPS Python | XYZ ACADEMY</a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="../index.html" class="btn">Home</a>
+          <a href="../enroll.html" class="btn enroll">Enroll</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="detail-page">
+      <div class="detail-hero">
+        <a href="../index.html" class="detail-back">← Back to Syllabus</a>
+        <h1>Magic Methods</h1>
+        <p>
+          Customize object behaviour by implementing dunder (double-underscore)
+          methods.
+        </p>
+      </div>
+
+      <section class="detail-section">
+        <h3>Overview</h3>
+        <p>
+          Magic methods (dunder methods) are special methods with double
+          underscores that allow objects to integrate with Python's data model
+          — for example, to support printing, arithmetic, container behavior,
+          and iteration.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3><code>__str__()</code> and <code>__repr__()</code></h3>
+        <p>
+          <code>__repr__</code> should return an unambiguous representation
+          (useful for debugging), while <code>__str__</code> returns a readable
+          string for end users. Implement both where appropriate.
+        </p>
+        <pre><code>class Vector:
+    def __init__(self, x, y):
+        self.x = x; self.y = y
+    def __repr__(self):
+        return f"Vector({self.x}, {self.y})"
+    def __str__(self):
+        return f"<{self.x}, {self.y}>"
+
+v = Vector(1, 2)
+print(repr(v))  # Vector(1, 2)
+print(str(v))   # <1, 2></code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3><code>__len__()</code> and container protocol</h3>
+        <p>Support container-like behaviour by implementing <code>__len__</code>, <code>__iter__</code>, and <code>__contains__</code>.</p>
+        <pre><code>class Bag:
+    def __init__(self, items):
+        self._items = list(items)
+    def __len__(self):
+        return len(self._items)
+    def __contains__(self, x):
+        return x in self._items
+
+b = Bag([1,2,3])
+print(len(b))    # 3
+print(2 in b)    # True</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Arithmetic methods (<code>__add__</code>, <code>__sub__</code>, ...)</h3>
+        <p>
+          Define arithmetic and other operator behaviour using appropriate
+          dunder methods like <code>__add__</code>, <code>__sub__</code>,
+          <code>__mul__</code>, etc.
+        </p>
+        <pre><code>class Vector:
+    def __init__(self, x, y):
+        self.x = x; self.y = y
+    def __add__(self, other):
+        return Vector(self.x + other.x, self.y + other.y)
+    def __sub__(self, other):
+        return Vector(self.x - other.x, self.y - other.y)
+    def __repr__(self):
+        return f"Vector({self.x}, {self.y})"
+
+print(Vector(3,4) + Vector(1,2))  # Vector(4, 6)
+print(Vector(3,4) - Vector(1,2))  # Vector(2, 2)</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Comparison and hashing</h3>
+        <p>
+          Implement <code>__eq__</code> and <code>__hash__</code> for objects
+          that need to be compared or used as dictionary keys. Keep their
+          contracts consistent: equal objects must have the same hash.
+        </p>
+        <pre><code>class Point:
+    def __init__(self, x, y):
+        self.x = x; self.y = y
+    def __eq__(self, other):
+        return isinstance(other, Point) and self.x == other.x and self.y == other.y
+    def __hash__(self):
+        return hash((self.x, self.y))
+
+p1 = Point(1,2); p2 = Point(1,2)
+print(p1 == p2)  # True
+s = {p1}
+print(p2 in s)   # True</code></pre>
+
+      <section class="detail-section">
+        <h3>Importance of magic methods</h3>
+        <ul style="margin-left:20px">
+          <li>Make objects integrate naturally with Python idioms (printing, math, comparison, containers).</li>
+          <li>Improve readability and debugging by providing useful <code>__repr__</code> output.</li>
+          <li>Enable objects to be used with built-in functions and operators (e.g., <code>len()</code>, <code>sum()</code>, <code>sorted()</code>).</li>
+          <li>Allow creation of rich, domain-specific types that behave like built-ins.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>Notes &amp; Best Practices</h3>
+        <ul style="margin-left:20px">
+          <li>Implement only the dunder methods that make sense; avoid surprising behaviour.</li>
+          <li>Keep implementations fast and exception-safe; dunder methods are often called implicitly (e.g., during sorting or hashing).</li>
+          <li>When implementing <code>__eq__</code>, also consider <code>__hash__</code> if instances will be used as dictionary keys.</li>
+          <li>Prefer composition over overloading operators if the semantics get confusing.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>Exercises</h3>
+        <ol>
+          <li>Add <code>__eq__</code> and <code>__repr__</code> to the <code>Vector</code> class and test comparisons.</li>
+          <li>Implement <code>__sub__</code> for <code>Vector</code> and write tests for addition/subtraction.</li>
+          <li>Create a <code>Bag</code> class and implement <code>__len__</code>, <code>__contains__</code>, and iteration (<code>__iter__</code>).</li>
+          <li>Make a <code>Point</code> class that is hashable (<code>__hash__</code>) and usable as a dictionary key.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy;2026 xyzacademy All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Basics of Python OOPS — OOPS in Python</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../index.html" class="logo">OOPS Python | XYZ ACADEMY</a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="../index.html" class="btn">Home</a>
+          <a href="../enroll.html" class="btn enroll">Enroll</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="detail-page">
+      <div class="detail-hero">
+        <a href="../index.html" class="detail-back">← Back to Syllabus</a>
+        <h1>Basics of Python OOPS</h1>
+        <p>
+          Class structure, attributes, constructor and creating instances in
+          Python.
+        </p>
+      </div>
+
+      <section class="detail-section">
+        <h3>Class and Object</h3>
+        <p>
+          A <strong>class</strong> is a blueprint for creating objects; an
+          <strong>object</strong> is a concrete instance of that class with its
+          own state (attributes) and behavior (methods).
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Defining a class in Python</h3>
+        <p>Use the <code>class</code> keyword to define a new type:</p>
+        <pre><code>class Person:
+    """A simple Person class"""
+    pass</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Creating objects</h3>
+        <p>Instantiate a class by calling it like a function:</p>
+        <pre><code>p = Person()
+print(type(p))
+print(isinstance(p, Person))</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3><code>__init__()</code> constructor</h3>
+        <p>
+          The <code>__init__</code> method runs when an object is created and is
+          typically used to initialize instance variables.
+        </p>
+        <pre><code>class Person:
+    def __init__(self, name, age=0):
+        self.name = name
+        self.age = age</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Instance variables</h3>
+        <p>
+          Instance variables (attributes) are stored on each object and can
+          differ between instances.
+        </p>
+        <pre><code>p1 = Person('Ana', 28)
+p2 = Person('Ben', 32)
+print(p1.name, p2.name)</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Class variables</h3>
+        <p>
+          Class variables are shared across all instances of the class and are
+          defined directly on the class.
+        </p>
+        <pre><code>class Dog:
+    species = 'Canis'
+    def __init__(self, name):
+        self.name = name
+
+d1 = Dog('Rex')
+d2 = Dog('Milo')
+print(Dog.species, d1.species, d2.species)</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3><code>self</code> keyword</h3>
+        <p>
+          <code>self</code> is the conventional name for the first parameter of
+          instance methods and refers to the object on which the method is
+          called.
+        </p>
+        <pre><code>class Counter:
+    def __init__(self):
+        self.count = 0
+    def inc(self):
+        self.count += 1
+
+c = Counter()
+c.inc()
+print(c.count)</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Syntax & Example</h3>
+        <pre><code>class Person:
+    def __init__(self, name, age=0):
+        self.name = name
+        self.age = age
+
+p = Person('Ana', 28)
+print(p.name, p.age)</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Real-world Example</h3>
+        <p>
+          Use a <strong>User</strong> class to store profile data (name, email)
+          and methods for behavior (send_message()).
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Understand how <code>__init__</code> sets initial state.</li>
+          <li>Create instances with different constructor arguments.</li>
+          <li>Access and modify attributes responsibly.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>Common Pitfalls</h3>
+        <ul>
+          <li>
+            Using mutable default arguments in constructors (avoid lists/dicts
+            as defaults).
+          </li>
+          <li>Confusing class attributes vs instance attributes.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>Exercises</h3>
+        <ol>
+          <li>
+            Create a <code>Product</code> class with price and quantity; add a
+            method total_cost().
+          </li>
+          <li>
+            Instantiate multiple products and compute their total inventory
+            value.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy;2026 xyzacademy All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

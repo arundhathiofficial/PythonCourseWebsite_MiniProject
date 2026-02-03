@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Abstraction — OOPS in Python</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../index.html" class="logo">OOPS Python | XYZ ACADEMY</a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="../index.html" class="btn">Home</a>
+          <a href="../enroll.html" class="btn enroll">Enroll</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="detail-page">
+      <div class="detail-hero">
+        <a href="../index.html" class="detail-back">← Back to Syllabus</a>
+        <h1>Abstraction</h1>
+        <p>
+          Expose essential behaviour and hide unnecessary implementation
+          details.
+        </p>
+      </div>
+
+      <section class="detail-section">
+        <h3>Concept of Abstraction</h3>
+        <p>
+          <strong>Abstraction</strong> exposes the essential behaviour of an
+          object while hiding implementation details. It lets you depend on an
+          interface rather than concrete implementations, improving flexibility
+          and testability.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Abstract Base Classes (ABC) &amp; the <code>abc</code> module</h3>
+        <p>
+          The <code>abc</code> module provides helpers to define abstract base
+          classes. An abstract class can declare methods that must be
+          implemented by concrete subclasses; trying to instantiate an abstract
+          class raises a <code>TypeError</code>.
+        </p>
+        <pre><code>from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+# Can't instantiate Shape: raises TypeError
+# Shape()
+
+class Circle(Shape):
+    def __init__(self, r):
+        self.r = r
+    def area(self):
+        return 3.14 * self.r * self.r
+
+print(Circle(2).area())  # 12.56</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3><code>@abstractmethod</code> decorator</h3>
+        <p>
+          Use <code>@abstractmethod</code> to mark methods that subclasses must
+          override. It works with instance methods, and can be combined with
+          <code>@classmethod</code> or <code>@staticmethod</code> (apply
+          decorators in the correct order, e.g., <code>@classmethod</code> above
+          <code>@abstractmethod</code>).
+        </p>
+        <pre><code>class Base(ABC):
+    @classmethod
+    @abstractmethod
+    def create(cls, data):
+        pass
+
+# Any concrete subclass must implement 'create' to be instantiable.</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Real-world Example</h3>
+        <p>
+          Define abstract base classes for plugin architectures so each plugin
+          only needs to implement required methods.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Notes</h3>
+        <p>
+          Abstraction reduces coupling and makes code easier to maintain and
+          test.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Exercises</h3>
+        <ol>
+          <li>
+            Create an abstract <code>DataStore</code> with a <code>save()</code>
+            method and implement an in-memory and file-based version.
+          </li>
+          <li>
+            Show that instantiating an abstract class raises
+            <code>TypeError</code> and then implement a concrete subclass that
+            satisfies the abstract methods.
+          </li>
+          <li>
+            Create an abstract class with an <code>@classmethod</code>
+            <code>@abstractmethod</code> factory and implement a subclass that
+            provides the factory method.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+       <p>&copy;2026 xyzacademy All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

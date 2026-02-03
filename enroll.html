@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enroll — OOPS in Python</title>
+    <link
+      rel="icon"
+      href="https://cdn-icons-png.flaticon.com/512/5968/5968350.png"
+      type="image/png"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section class="enroll">
+      <div class="enroll-card">
+        <h2>Start Course — Enrollment Form</h2>
+        <p>
+          Fill out the short form to enroll; we'll contact you with next steps.
+        </p>
+
+        <div class="enroll-success" id="success" aria-live="polite"></div>
+
+        <form class="enroll-form" id="enrollForm">
+          <input type="text" id="name" placeholder="Full Name" required />
+          <input type="email" id="email" placeholder="Email Address" required />
+          <input type="tel" id="phone" placeholder="Phone (optional)" />
+
+          <select id="course" aria-label="Select course">
+            <option>OOPS in Python — Full Course</option>
+            <option>OOPS Quick Start</option>
+          </select>
+
+          <textarea
+            id="message"
+            placeholder="Any questions or background (optional)"
+          ></textarea>
+
+          <button type="submit">Submit Enrollment</button>
+        </form>
+
+        <p class="back-home">
+          <a href="index.html" class="back-btn" aria-label="Back to home">
+            <span class="back-icon" aria-hidden="true">←</span>
+            <span class="back-text">Back to Home</span>
+          </a>
+        </p>
+      </div>
+    </section>
+
+   
+  </body>
+</html>

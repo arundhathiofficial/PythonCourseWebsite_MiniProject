@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Encapsulation — OOPS in Python</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../index.html" class="logo">OOPS Python | XYZ ACADEMY</a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="../index.html" class="btn">Home</a>
+          <a href="../enroll.html" class="btn enroll">Enroll</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="detail-page">
+      <div class="detail-hero">
+        <a href="../index.html" class="detail-back">← Back to Syllabus</a>
+        <h1>Encapsulation</h1>
+        <p>Controlling access to internal state and exposing safe APIs.</p>
+      </div>
+
+      <section class="detail-section">
+        <h3>Concept of Encapsulation</h3>
+        <p>
+          <strong>Encapsulation</strong> is the practice of bundling data and
+          the methods that operate on that data, while restricting direct access
+          to some of an object's components. It helps maintain a clear and safe
+          interface to an object's state.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Access modifiers in Python</h3>
+        <p>
+          Python uses naming conventions rather than strict access modifiers.
+          Members can be <strong>public</strong>,
+          <strong>protected</strong> (single leading underscore), or
+          <strong>private</strong> (double leading underscore, which triggers
+          name mangling).
+        </p>
+        <h4>Public members</h4>
+        <p>Accessible from anywhere; no leading underscore (<code>x</code>).</p>
+        <h4>Protected members (<code>_variable</code>)</h4>
+        <p>
+          A single leading underscore signals internal use by convention; it can
+          still be accessed from outside but should be treated as internal.
+        </p>
+        <h4>Private members (<code>__variable</code>)</h4>
+        <p>
+          Double leading underscores trigger name mangling to
+          <code>_ClassName__variable</code>, making accidental access harder but
+          not impossible.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Syntax & Example</h3>
+        <p>
+          Using <code>@property</code> and a setter to control access to a
+          private member:
+        </p>
+        <pre><code>class Bank:
+    def __init__(self, bal=0):
+        self.__balance = bal  # private (name mangled)
+
+    @property
+    def balance(self):
+        return self.__balance
+
+    @balance.setter
+    def balance(self, amount):
+        if amount < 0:
+            raise ValueError('balance cannot be negative')
+        self.__balance = amount
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance = self.balance + amount
+
+b = Bank(100)
+print(b.balance)
+b.deposit(50)
+print(b.balance)
+# direct access to __balance will fail: b.__balance -> AttributeError
+# but name mangled attribute exists: b._Bank__balance
+</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Real-world Example</h3>
+        <p>
+          Keep internal transaction lists private while exposing methods like
+          <code>deposit()</code> and <code>withdraw()</code> to interact safely.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Advantages of Encapsulation</h3>
+        <ul style="margin-left: 20px">
+          <li>
+            Control access to internal state and validate changes (e.g., via
+            setters).
+          </li>
+          <li>
+            Reduce coupling by exposing a stable public API while allowing
+            internal changes.
+          </li>
+          <li>
+            Improve maintainability and debugging by localizing state changes.
+          </li>
+          <li>Protect invariants and prevent invalid states.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>Common Pitfalls</h3>
+        <ul>
+          <li>
+            Relying on name mangling (double underscore) as security — it’s only
+            a convention and can be bypassed if needed.
+          </li>
+          <li>
+            Exposing mutable internal objects directly (return copies when
+            necessary) can break encapsulation and allow callers to modify
+            state.
+          </li>
+          <li>
+            Overusing private members can make testing and subclassing harder;
+            use discretion.
+          </li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>Exercises</h3>
+        <ol>
+          <li>
+            Implement a <code>withdraw()</code> method that rejects negative
+            balances and write tests for edge cases.
+          </li>
+          <li>
+            Change the <code>Bank</code> example so that
+            <code>__balance</code> is private and add a
+            <code>@balance.setter</code> that validates input.
+          </li>
+          <li>
+            Add a method that returns a copy of any internal list to avoid
+            exposing mutable state directly.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+       <p>&copy;2026 xyzacademy All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

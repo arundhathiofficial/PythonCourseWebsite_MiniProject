@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Constructors & Destructors — OOPS in Python</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../index.html" class="logo">OOPS Python | XYZ ACADEMY</a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="../index.html" class="btn">Home</a>
+          <a href="../enroll.html" class="btn enroll">Enroll</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="detail-page">
+      <div class="detail-hero">
+        <a href="../index.html" class="detail-back">← Back to Syllabus</a>
+        <h1>Constructors & Destructors</h1>
+        <p>Manage object lifecycle with initialization and cleanup patterns.</p>
+      </div>
+
+      <section class="detail-section">
+        <h3>Constructor (<code>__init__</code>)</h3>
+        <p>
+          The constructor <code>__init__</code> runs when an object is created
+          and typically initializes instance state. It can accept parameters to
+          set initial values.
+        </p>
+        <pre><code>class Person:
+    def __init__(self, name, age=0):
+        self.name = name
+        self.age = age
+
+p = Person('Ana', 28)
+print(p.name, p.age)</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Parameterized constructor</h3>
+        <p>
+          Provide parameters to <code>__init__</code> to customize new
+          instances.
+        </p>
+        <pre><code>class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+pt = Point(1, 2)
+print(pt.x, pt.y)</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Default constructor</h3>
+        <p>
+          If <code>__init__</code> has default values or is omitted, a default
+          constructor is used.
+        </p>
+        <pre><code>class Empty:
+    pass
+
+e = Empty()  # default constructor provided by Python</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Destructor (<code>__del__</code>)</h3>
+        <p>
+          The <code>__del__</code> method runs when an object is
+          garbage-collected. Because finalization is non-deterministic,
+          <code>__del__</code> should not be relied upon for critical resource
+          cleanup. Prefer context managers.
+        </p>
+        <pre><code>class Resource:
+    def __init__(self):
+        print('acquire')
+    def __del__(self):
+        print('release')
+
+r = Resource()
+del r  # may call __del__ immediately, but not guaranteed across implementations</code></pre>
+        <p>
+          Better pattern: use context managers or <code>with</code> to ensure
+          deterministic cleanup.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Real-world Example</h3>
+        <p>
+          Opening and closing a file, or acquiring and releasing a network
+          resource. Prefer context managers (<code>with</code>) to ensure
+          reliable cleanup.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Object lifecycle in Python</h3>
+        <p>
+          Objects are created when their class is called. CPython uses reference
+          counting combined with a generational garbage collector to reclaim
+          objects involved in cycles. Finalization (<code>__del__</code>) occurs
+          when an object is collected, but the timing is non-deterministic and
+          differs across Python implementations.
+        </p>
+        <p>
+          For deterministic cleanup use <code>with</code> and context managers
+          (<code>__enter__</code>/<code>__exit__</code>), or
+          <code>weakref.finalize</code>
+          for callbacks that don't prevent collection.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Exercises</h3>
+        <ol>
+          <li>
+            Write a simple context manager class using
+            <code>__enter__</code> and <code>__exit__</code> to manage a
+            temporary resource.
+          </li>
+          <li>
+            Create classes that demonstrate parameterized and default
+            constructors; instantiate them with different arguments.
+          </li>
+          <li>
+            Experiment with <code>__del__</code>: create an object, delete all
+            references, and observe when <code>__del__</code> runs (note:
+            behavior may vary by interpreter).
+          </li>
+          <li>
+            Rewrite the resource example to use a context manager and compare
+            behavior with <code>__del__</code>.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+       <p>&copy;2026 xyzacademy All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

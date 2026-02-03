@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inheritance — OOPS in Python</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../index.html" class="logo">OOPS Python | XYZ ACADEMY</a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="../index.html" class="btn">Home</a>
+          <a href="../enroll.html" class="btn enroll">Enroll</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="detail-page">
+      <div class="detail-hero">
+        <a href="../index.html" class="detail-back">← Back to Syllabus</a>
+        <h1>Inheritance</h1>
+        <p>Share and extend behavior using subclasses.</p>
+      </div>
+
+      <section class="detail-section">
+        <h3>Concept of Inheritance</h3>
+        <p>
+          <strong>Inheritance</strong> is a mechanism that lets a class (child
+          or subclass) acquire attributes and methods from another class (parent
+          or base class). It promotes code reuse and enables specialization.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Types of Inheritance in Python</h3>
+        <h4>Single Inheritance</h4>
+        <p>A subclass inherits from one parent class.</p>
+        <pre><code>class Animal:
+    def speak(self):
+        return '...'
+
+class Dog(Animal):
+    def speak(self):
+        return 'Woof'
+
+print(Dog().speak())  # Woof</code></pre>
+
+        <h4>Multiple Inheritance</h4>
+        <p>A class inherits from multiple parent classes.</p>
+        <pre><code>class Flyer:
+    def fly(self):
+        return 'flying'
+
+class Swimmer:
+    def swim(self):
+        return 'swimming'
+
+class Duck(Flyer, Swimmer):
+    pass
+
+print(Duck().fly(), Duck().swim())</code></pre>
+
+        <h4>Multilevel Inheritance</h4>
+        <p>A chain of inheritance over multiple levels.</p>
+        <pre><code>class A: pass
+class B(A): pass
+class C(B): pass</code></pre>
+
+        <h4>Hierarchical Inheritance</h4>
+        <p>Multiple subclasses inherit from a single parent.</p>
+        <pre><code>class Vehicle: pass
+class Car(Vehicle): pass
+class Truck(Vehicle): pass</code></pre>
+
+        <h4>Hybrid Inheritance</h4>
+        <p>A combination of two or more inheritance types (use carefully).</p>
+        <pre><code># e.g., multiple + multilevel mixed in a design (be cautious)
+</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3><code>super()</code> function</h3>
+        <p>
+          Use <code>super()</code> to call methods from a parent class. It is
+          especially useful when extending or modifying behavior in a subclass
+          while preserving base functionality.
+        </p>
+        <pre><code>class Vehicle:
+    def __init__(self, make):
+        self.make = make
+
+class Car(Vehicle):
+    def __init__(self, make, doors):
+        super().__init__(make)
+        self.doors = doors
+
+c = Car('Toyota', 4)
+print(c.make, c.doors)</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Method Overriding</h3>
+        <p>
+          A subclass can provide its own implementation of a method defined in
+          the parent class. This is a key technique for specialization.
+        </p>
+        <pre><code>class Animal:
+    def speak(self):
+        return '...'
+
+class Cat(Animal):
+    def speak(self):
+        return 'Meow'  # overrides Animal.speak()</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Method Resolution Order (MRO)</h3>
+        <p>
+          MRO determines the order Python follows to search for methods in a
+          class hierarchy, important in multiple inheritance cases. Use
+          <code>ClassName.__mro__</code> or <code>ClassName.mro()</code> to
+          inspect it.
+        </p>
+        <pre><code>class A: pass
+class B(A): pass
+class C(A): pass
+class D(B, C): pass
+print(D.mro())</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Real-world Example</h3>
+        <p>
+          Model a generic <code>Vehicle</code> class and derive
+          <code>Car</code> and <code>Truck</code> with specialized behavior.
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Best Practices</h3>
+        <ul>
+          <li>Prefer composition over inheritance when it improves clarity.</li>
+          <li>
+            Keep inheritance shallow to avoid fragile base class problems.
+          </li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>Exercises</h3>
+        <ol>
+          <li>
+            Create a small class hierarchy for <code>Shape</code> with
+            <code>Circle</code> and <code>Rectangle</code>.
+          </li>
+          <li>
+            Implement a <code>Vehicle</code> base class and derive
+            <code>Car</code> and <code>Truck</code>. Use <code>super()</code> in
+            subclass constructors.
+          </li>
+          <li>
+            Create an example that uses multiple inheritance and print the class
+            <code>.mro()</code> to explain method lookup order.
+          </li>
+          <li>
+            Show method overriding by overriding a base method and calling the
+            base implementation from the subclass.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+       <p>&copy;2026 xyzacademy All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

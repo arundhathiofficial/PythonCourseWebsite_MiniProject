@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Introduction to OOPS — OOPS in Python</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../index.html" class="logo">OOPS Python | XYZ ACADEMY</a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="../index.html" class="btn">Home</a>
+          <a href="../enroll.html" class="btn enroll">Enroll</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="detail-page">
+      <div class="detail-hero">
+        <a href="../index.html" class="detail-back">← Back to Syllabus</a>
+        <h1>Introduction to OOPS</h1>
+        <p>
+          Why object-oriented thinking helps model programs after real-world
+          entities.
+        </p>
+      </div>
+
+      <section class="detail-section">
+        <h3>What is Object-Oriented Programming (OOP)?</h3>
+        <p>
+          <strong>Object-Oriented Programming</strong> (OOP) is a programming
+          paradigm based on the concept of <em>objects</em>, which bundle data
+          (attributes) and behavior (methods). OOP helps model complex systems
+          by mirroring real-world entities and their interactions.
+        </p>
+        <h4>Core concepts</h4>
+        <ul style="margin-left: 20px">
+          <li>
+            <strong>Class &amp; Object:</strong> A class is a blueprint; an
+            object is an instance of that class.
+          </li>
+          <li>
+            <strong>Encapsulation:</strong> Hiding internal state and exposing
+            behavior through methods.
+          </li>
+          <li>
+            <strong>Abstraction:</strong> Simplifying complex reality by
+            modeling essential features.
+          </li>
+          <li>
+            <strong>Inheritance:</strong> Reusing and extending behavior from
+            existing classes.
+          </li>
+          <li>
+            <strong>Polymorphism:</strong> Using a single interface to represent
+            different underlying forms.
+          </li>
+        </ul>
+      </section>
+      <section class="detail-section">
+        <h3>Why OOPS is used?</h3>
+        <p>
+          OOP is used to make software easier to design, extend, and maintain.
+          It helps teams reason about programs as collections of cooperating
+          objects instead of sequences of procedures.
+        </p>
+        <ul style="margin-left: 20px">
+          <li>Model real-world problems naturally with classes and objects</li>
+          <li>Reduce duplication through inheritance and composition</li>
+          <li>Improve maintainability with encapsulation and modular design</li>
+          <li>
+            Enable easier collaboration and testing by dividing responsibilities
+          </li>
+        </ul>
+      </section>
+      <section class="detail-section">
+        <h3>Advantages of OOPS</h3>
+        <div class="advantages-grid">
+          <div class="advantage-card">
+            <div class="advantage-icon"></div>
+            <h4>Code Reusability</h4>
+            <p>Reuse code via inheritance and composition to avoid duplication.</p>
+          </div>
+          <div class="advantage-card">
+            <div class="advantage-icon"></div>
+            <h4>Modularity</h4>
+            <p>Classes encapsulate related data and behavior, making components easier to reason about.</p>
+          </div>
+          <div class="advantage-card">
+            <div class="advantage-icon"></div>
+            <h4>Encapsulation</h4>
+            <p>Restrict access to internal state and provide stable APIs.</p>
+          </div>
+          <div class="advantage-card">
+            <div class="advantage-icon"></div>
+            <h4>Scalability</h4>
+            <p>Systems can grow by extending classes without modifying existing code.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h3>Disadvantages of OOP</h3>
+        <ul style="margin-left:20px">
+          <li>Added complexity and more boilerplate compared to simple procedural scripts.</li>
+          <li>Potential performance overhead due to indirection and object creation.</li>
+          <li>Risk of over-engineering—using classes when simple functions would suffice.</li>
+          <li>Steeper learning curve for beginners to master OOP patterns well.</li>
+          <li>Incorrect use of inheritance can lead to tight coupling and fragile base classes.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>OOP vs Procedural Programming</h3>
+        <table style="width: 100%; border-collapse: collapse">
+          <tr>
+            <th style="text-align: left; border-bottom: 1px solid #ddd">
+              Aspect
+            </th>
+            <th style="text-align: left; border-bottom: 1px solid #ddd">OOP</th>
+            <th style="text-align: left; border-bottom: 1px solid #ddd">
+              Procedural
+            </th>
+          </tr>
+          <tr>
+            <td style="vertical-align: top; padding: 6px">Primary focus</td>
+            <td style="vertical-align: top; padding: 6px">
+              Objects that combine data and behavior
+            </td>
+            <td style="vertical-align: top; padding: 6px">
+              Procedures or functions operating on data
+            </td>
+          </tr>
+          <tr>
+            <td style="vertical-align: top; padding: 6px">Modularity</td>
+            <td style="vertical-align: top; padding: 6px">
+              High—classes encapsulate related code
+            </td>
+            <td style="vertical-align: top; padding: 6px">
+              Lower—program is organized as a sequence of steps
+            </td>
+          </tr>
+          <tr>
+            <td style="vertical-align: top; padding: 6px">Reuse</td>
+            <td style="vertical-align: top; padding: 6px">
+              Easier via inheritance &amp; composition
+            </td>
+            <td style="vertical-align: top; padding: 6px">
+              Reuse requires careful function design
+            </td>
+          </tr>
+          <tr>
+            <td style="vertical-align: top; padding: 6px">When to use</td>
+            <td style="vertical-align: top; padding: 6px">
+              Large, complex systems modeling real-world entities
+            </td>
+            <td style="vertical-align: top; padding: 6px">
+              Simple scripts or tasks with linear flows
+            </td>
+          </tr>
+        </table>
+      </section>
+
+      <section class="detail-section">
+        <h3>Syntax & Example</h3>
+        <pre><code># Minimal class and instance
+class Thing:
+    pass
+
+obj = Thing()
+print(obj)</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Real-world Applications</h3>
+        <ul style="margin-left:20px">
+          <li><strong>Web frameworks:</strong> Django and many web frameworks use classes for models, views, and forms, and ORMs map tables to classes.</li>
+          <li><strong>GUI applications:</strong> Widgets and windows are modeled as objects (Tkinter, PyQt), simplifying event handling and state management.</li>
+          <li><strong>Game development:</strong> Game entities (players, NPCs, items) are classes with state and behavior, enabling reuse and extension.</li>
+          <li><strong>Scientific simulations:</strong> Entities and simulation components are represented as objects, improving clarity and reuse.</li>
+          <li><strong>Libraries & SDKs:</strong> Many libraries expose class-based APIs for extensibility (e.g., SQLAlchemy, requests sessions).</li>
+          <li><strong>Enterprise systems:</strong> Domain models, service layers, and persistence often use OOP patterns for maintainability.</li>
+        </ul>
+        <p>In these domains, OOP improves organization, reusability, and maps closely to domain concepts, making large codebases easier to reason about.</p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Understand the difference between class and instance.</li>
+          <li>Know when to model a concept as a class.</li>
+          <li>Create simple objects and reason about their state.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>Exercises</h3>
+        <ol>
+          <li>
+            Create a class <code>Book</code> with title and author attributes
+            and instantiate it.
+          </li>
+          <li>Print properties of multiple book instances.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+     <p>&copy;2026 xyzacademy All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

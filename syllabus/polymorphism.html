@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Polymorphism — OOPS in Python</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../index.html" class="logo">OOPS Python | XYZ ACADEMY</a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="../index.html" class="btn">Home</a>
+          <a href="../enroll.html" class="btn enroll">Enroll</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="detail-page">
+      <div class="detail-hero">
+        <a href="../index.html" class="detail-back">← Back to Syllabus</a>
+        <h1>Polymorphism</h1>
+        <p>
+          Write flexible code that works with multiple types sharing behaviour.
+        </p>
+      </div>
+
+      <section class="detail-section">
+        <h3>Concept of Polymorphism</h3>
+        <p>
+          <strong>Polymorphism</strong> lets code work with objects of different
+          types through a common interface — for example, several classes
+          implementing the same method name can be used interchangeably.
+        </p>
+        <pre><code>def speak(entity):
+    print(entity.speak())
+
+class Cat:
+    def speak(self):
+        return 'Meow'
+
+class Dog:
+    def speak(self):
+        return 'Woof'
+
+speak(Cat()); speak(Dog())</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Types of Polymorphism</h3>
+        <ul style="margin-left: 20px">
+          <li>
+            <strong>Method Overloading:</strong> Multiple methods with same name
+            but different signatures (Python uses default arguments or
+            <code>*args</code> instead of compile-time overloading).
+          </li>
+          <li>
+            <strong>Method Overriding:</strong> Subclass provides its own
+            implementation of a method from the parent class (runtime
+            polymorphism).
+          </li>
+          <li>
+            <strong>Operator Overloading:</strong> Customizing behavior of
+            operators by implementing special methods like <code>__add__</code>,
+            <code>__len__</code>, etc.
+          </li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>Method Overloading (using default arguments)</h3>
+        <p>
+          Python doesn't support traditional compile-time overloading, but you
+          can use default arguments, <code>*args</code>, or
+          <code>functools.singledispatch</code>
+          to achieve similar effects.
+        </p>
+        <pre><code>def greet(name, title=''):
+    if title:
+        return f'Hello, {title} {name}'
+    return f'Hello, {name}'
+
+print(greet('Ana'))
+print(greet('Ana', 'Dr.'))</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Method Overriding</h3>
+        <p>
+          Overriding replaces a base class method in a subclass to provide
+          specialized behavior at runtime.
+        </p>
+        <pre><code>class Animal:
+    def speak(self):
+        return '...'
+
+class Dog(Animal):
+    def speak(self):
+        return 'Woof'  # overrides Animal.speak()</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Operator Overloading</h3>
+        <p>
+          Implement special methods to define operator behavior for objects.
+        </p>
+        <pre><code>class Vector:
+    def __init__(self, x, y):
+        self.x = x; self.y = y
+    def __add__(self, other):
+        return Vector(self.x + other.x, self.y + other.y)
+    def __repr__(self):
+        return f'Vector({self.x}, {self.y})'
+
+v1 = Vector(1,2)
+v2 = Vector(3,4)
+print(v1 + v2)  # Vector(4, 6)</code></pre>
+      </section>
+
+      <section class="detail-section">
+        <h3>Practical Uses</h3>
+        <p>
+          Polymorphism is useful for plugin systems, strategy patterns, and
+          writing flexible APIs that operate on any object implementing the
+          expected interface (duck typing).
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h3>Exercises</h3>
+        <ol>
+          <li>
+            Define several shape classes with an <code>area()</code> method and
+            write a function that sums areas of mixed shape instances.
+          </li>
+          <li>
+            Implement a function that greets users with optional title (practice
+            method overloading via default args).
+          </li>
+          <li>
+            Create a <code>Vector</code> class and implement
+            <code>__add__</code> to support vector addition.
+          </li>
+          <li>
+            Show method overriding by creating a base class with a method and
+            overriding it in a subclass; demonstrate the runtime dispatch.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+       <p>&copy;2026 xyzacademy All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>
